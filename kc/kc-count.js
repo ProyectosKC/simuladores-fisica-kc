@@ -53,12 +53,11 @@
       .then(function (d) { return d && d.count ? parseInt(String(d.count).replace(/[^0-9]/g, ""), 10) || 0 : 0; })
       .catch(function () { return 0; });
   }
-  Promise.all([get("visita"), get("tiempo-5min")]).then(function (r) {
-    var v = r[0], t = r[1];
-    if (!v && !t) return;
+  box.hidden = false;
+  Promise.all([get("visita"), get("tiempo-5min"), get("TOTAL")]).then(function (r) {
+    var v = r[0] || r[2], t = r[1];
     var horas = (t * STEP) / 3600;
     document.getElementById("kc-visitas-n").textContent = v.toLocaleString("es-CL");
     document.getElementById("kc-horas-n").textContent = horas.toLocaleString("es-CL", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-    box.hidden = false;
   });
 })();
